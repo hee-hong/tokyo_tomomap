@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도쿄 토모맵 — 心の地図</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Playfair+Display:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&family=Jua&family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 좌측 정보 패널: 현재위치 배지 + 장소 설명 -->
+  <div id="left-info-panel">
+    <div id="map-node-badge">
+      현재 위치 <span id="badge-text">카미이케부쿠로 주택가</span>
+    </div>
+    <div id="location-desc-box">
+      <p id="location-desc-text">주변에 초 중 고등학교가 위치한 조용한 주택가이다. 주말 아침마다 마당을 청소하는 사람들 등하교하는 아이들 자전거를 타고 장을 보러가는 사람들...과 같은 일상이 가득한 동네</p>
+    </div>
+  </div>
+
+  <!-- 힌트 플로팅 버블 -->
+  <div id="hint-bubble">
+    <span>캐릭터 아이콘을<br>호버해보세요!</span>
+  </div>
+
+  <!-- 호버 팝업 -->
+  <div id="person-popup">
+    <img id="popup-img" src="" alt="" />
+    <div id="popup-body">
+      <h2 id="popup-name"></h2>
+      <p id="popup-meta"></p>
+      <div class="popup-section">
+        <h4 class="popup-section-title">자주 하는 행동</h4>
+        <p id="popup-behavior"></p>
+      </div>
+      <div class="popup-section">
+        <h4 class="popup-section-title">나와의 관계</h4>
+        <p id="popup-relation"></p>
+      </div>
+      <div class="popup-section">
+        <h4 class="popup-section-title">토모와의 기억</h4>
+        <p id="popup-story"></p>
+      </div>
+      <div id="popup-tags"></div>
+    </div>
+  </div>
+
+  <!-- STEP 1 — SPLASH -->
+  <section id="splash">
+    <div class="splash-bg"></div>
+    <div class="splash-text">
+      <span class="splash-ja"></span>
+      <span class="splash-en"></span>
+    </div>
+    <p class="splash-hint">Click anywhere to enter</p>
+  </section>
+
+  <!-- STEP 2 — INTRO -->
+  <section id="intro">
+    <div class="intro-inner">
+      <span class="intro-ja">東京ともマップ</span>
+      <span class="intro-en">도쿄토모맵.</span>
+      <p class="intro-body">
+        도쿄에서의 생활을 추억하며 만든 기억의 지도
+        '토모'는 일본어로 친구를 뜻하는 토모다치（ともだち)에서 따온 말입니다.
+        낯선 도시에서 인연이 되어 준 사람들과 그들과 함께했던 장소들을
+        기억의 순서대로 담아냈습니다.
+      </p>
+      <p class="intro-scroll">SCROLL TO BEGIN THE JOURNEY !</p>
+    </div>
+  </section>
+
+  <!-- STEP 3 — 메인 레이아웃 -->
+  <div id="main-layout">
+
+    <div id="map-area">
+      <div id="map-content">
+
+        <img id="map-line" src="지도 선.svg" alt="지도선" />
+
+        <!-- 구역 1: 카미이케부쿠로 주택가 -->
+        <div class="map-section"
+             data-location="카미이케부쿠로 주택가"
+             data-desc="주변에 초 중 고등학교가 위치한 조용한 주택가이다. 주말 아침마다 마당을 청소하는 사람들 등하교하는 아이들 자전거를 타고 장을 보러가는 사람들...과 같은 일상이 가득한 동네">
+          <img class="building-img" src="https://i.postimg.cc/zXvjhSvh/dongnejib.png" alt="이웃집" />
+          <div class="person-icon" data-person="유키" style="bottom:220px; left:25%;">
+            <img src="https://i.postimg.cc/9fRKBHfk/godeunghagsaeng.png" alt="유키" />
+          </div>
+        </div>
+
+        <!-- 구역 2: 로손 100 -->
+        <div class="map-section"
+             data-location="로손 스토어 100"
+             data-desc="집앞 3분거리의 편의점이다. 집 주변 편의점 중에 가장 자주 방문했던 곳. 야채와 과일같은 신선제품들을 많이 파는 편의점이었다. 번화가의 편의점과는 다르게 마트같은 느낌을 주는 편의점이여서 자주 방문했다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/c197dghS/loson-100.png" alt="로손 편의점" />
+        </div>
+
+        <!-- 구역 3: 우리집 -->
+        <div class="map-section"
+             data-location="campus terrace ikebukuro"
+             data-desc="카미 이케부쿠로에 위치한 학생맨션으로 도쿄에서 생활하며 자취를 했던 맨션이다. 맨션의 식당에서 따뜻한 일본 가정식을 먹을 수 있어서 좋았다.">
+          <img class="building-img" src="https://i.postimg.cc/59ngjk40/ulijib.png" alt="맨션" />
+          <div class="person-icon" data-person="식당아주머니" style="bottom:280px; left:32%;">
+            <img src="https://i.postimg.cc/T3yCzqXR/maensyeon-sigdang-ajumeoni.png" alt="식당 아주머니" />
+          </div>
+        </div>
+
+        <!-- 구역 4: 앞집 -->
+        <div class="map-section"
+             data-location="앞집"
+             data-desc="이곳에는 고양이 2마리와 강아지 3마리를 키우는 아주머니가 살고있다. 직접 이야기를 해본 적은 없으나 산책을 나가는 모습을 자주 볼 수 있었다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/hGWkr8C2/apjib.png" alt="앞집" />
+        </div>
+
+        <!-- 구역 5: 목욕탕 -->
+        <div class="map-section"
+             data-location="목욕탕"
+             data-desc="카미이케부쿠로 주택가의 작은 목욕탕. 저렴한 가격에 목욕을 할 수 있는 동네 목욕탕이다. 직접 이용해본 적은 없지만 늘 단골손님들이 드나드는 모습에서 정겨운 분위기가 느껴졌다.">
+          <img class="building-img" src="https://i.postimg.cc/BbYBytYK/mog-yogtang.png" alt="목욕탕" />
+        </div>
+
+        <!-- 구역 6: 놀이터 -->
+        <div class="map-section"
+             data-location="놀이터"
+             data-desc="집 주변에는 유치원부터 초등학교, 중학교, 고등학교까지 모두 모여있었다. 덕분에 동네를 산책할 때면 아이들의 모습을 자주 마주칠 수 있었다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/PrJ4DzJ9/nol-iteo.png" alt="놀이터" />
+          <div class="person-icon" data-person="코하루" style="bottom:200px; right:32%;">
+            <img src="https://i.postimg.cc/T1RtFzR2/chodeunghagsaeng.png" alt="코하루" />
+          </div>
+        </div>
+
+        <!-- 구역 7: 타멜 식당 -->
+        <div class="map-section"
+             data-location="단골 식당"
+             data-desc="집에서 3분거리의 네팔 전통 음식점. 탄두리 치킨과 커리를 주메뉴로 판매하는 곳이다. 유학생활 중 가장 자주 찾았던 식당이라 아직도 그 맛이 생생하게 기억난다.">
+          <img class="building-img" src="https://i.postimg.cc/bw29CyQZ/tamelsigdang.png" alt="단골 식당" />
+          <div class="person-icon" data-person="라메시구룽" style="bottom:200px; left:25%;">
+            <img src="https://i.postimg.cc/nh5wrS1K/tamelsajangnim.png" alt="라메시 구룽" />
+          </div>
+        </div>
+
+        <!-- 구역 8: 이케부쿠로 역 -->
+        <div class="map-section"
+             data-location="이케부쿠로 역"
+             data-desc="이케부쿠로 역은 다양한 노선이 지나는 도쿄의 대표적인 환승 역이다. 도쿄 시내는 물론 외각지역으로 이동하기 편리했다. 역 안에는 드럭스토어, 편의점, 카페, 식당등 다양한 가게가 있어 웬만한 용무는 역 안에서 해결이 가능했다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/KYSrC6Np/ikebukuloyeog.png" alt="이케부쿠로 역" />
+        </div>
+
+        <!-- 구역 9: 타카세 경양식당 -->
+        <div class="map-section"
+             data-location="타카세 이케부쿠로점"
+             data-desc="이케부쿠로역 가까이 위치한 레트로한 분위기의 경양식당이다. 1층은 빵집, 2층은 카페, 3층은 식당으로 이루어져있다. 내가 가장 추천하는 메뉴는 함박스테이크와 그릴드 샌드위치이다.">
+          <img class="building-img" src="https://i.postimg.cc/wBXczw4p/takasesigdang.png" alt="타카세 이케부쿠로점" />
+        </div>
+
+        <!-- 구역 10: 미나미 이케부쿠로 공원 -->
+        <div class="map-section"
+             data-location="미나미 이케부쿠로 공원"
+             data-desc="이케부쿠로의 번화한 도심 한가운데 자리한 공원이다. 넓은 잔디밭이 펼쳐져 있어 피크닉을 즐기거나 낮잠자는 사람들을 쉽게 볼 수 있는 곳이다. 무료로 돗자리를 대여해 줘서 부담 없이 피크닉을 즐길 수 있었다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/SsmLxcHm/minami-ikebukulo-gong-won.png" alt="미나미 이케부쿠로 공원" />
+        </div>
+
+        <!-- 구역 11: 도넛가게 -->
+        <div class="map-section"
+             data-location="I'm donut? IKEBUKURO"
+             data-desc="이케부쿠로역 근처에 위치한 생도넛 전문점이다. 유학시절 도넛에 빠져 자주 방문했다. 일본에서 먹은 도넛 중 가장 맛있다고 느꼈다.">
+          <img class="building-img" src="https://i.postimg.cc/63BVpCFv/doneosgage.png" alt="도넛" />
+        </div>
+
+        <!-- 구역 12: 선샤인시티 -->
+        <div class="map-section"
+             data-location="선샤인 시티"
+             data-desc="이케부쿠로를 대표하는 대형 복합 쇼핑센터이다. 쇼핑몰과 식당가뿐만 아니라 수족관, 전망대, 플라네타리움, 실내 테마파크까지 모여있어 하루종일 시간을 보내도 지루하지 않은 곳이다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/hjK8tVNM/seonsyainsiti.png" alt="선샤인시티" />
+          <div class="person-icon" data-person="유즈" style="bottom:200px; right:32%;">
+            <img src="https://i.postimg.cc/1XJvQvtp/koseupeule.png" alt="유즈" />
+          </div>
+        </div>
+
+        <!-- 구역 13: 호세이 디자인 공학부 -->
+        <div class="map-section"
+             data-location="호세이 대학 디자인 공학부"
+             data-desc="호세이 대학의 디자인 공학부가 사용하는 건물이다. 전공수업은 모두 이곳에서 이루어져서 자주 시간을 보냈던 곳이다. 항상 역에서 내려 칸다강을 건너 디자인 공학부 건물로 넘어갔는데 이때의 풍경이 특히 예뻐서 기억에 남는다.">
+          <img class="building-img" src="https://i.postimg.cc/wvFXy7dr/hosei-jeongong-geonmul.png" alt="디자인공학부 건물" />
+          <div class="person-icon" data-person="스미레" style="bottom:200px; left:25%;">
+            <img src="https://i.postimg.cc/xTp6ppBY/seumile.png" alt="스미레" />
+          </div>
+        </div>
+
+        <!-- 구역 14: 호세이 사토보리 빌딩 -->
+        <div class="map-section"
+             data-location="호세이 대학 사토보리 빌딩"
+             data-desc="교환학생을 위한 일본어 수업을 들었던 장소다. 언어수업은 대부분 토론식 수업이어서 처음에는 부담스러웠으나 점차 토론을 즐기게 되었다. 다양한 국가에서 온 유학생 친구들과 교류하는 것이 즐거웠던 추억으로 남아있다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/LXvtYnp2/hosei-bongeonmul.png" alt="사토보리 빌딩" />
+          <div class="person-icon" data-person="카네코센세" style="bottom:200px; right:32%;">
+            <img src="https://i.postimg.cc/y8wvsgVh/kaneko-sense.png" alt="카네코 센세" />
+          </div>
+        </div>
+
+        <!-- 구역 15: 에비스 가든 플레이스 -->
+        <div class="map-section"
+             data-location="에비스 가든 플레이스"
+             data-desc="크리스마스 마켓을 보기 위해 처음 방문했던 장소이다. 일본에서 생활하며 느낀 것 중 하나는 이벤트에 정말 진심이라는 점이었다. 화려한 조명과 트리아래를 걸으며 따뜻한 음료를 마시고 연말분위기를 즐겼던 기억이 있다.">
+          <img class="building-img" src="https://i.postimg.cc/qq52wSqh/ebiseu.png" alt="에비스 가든 플레이스" />
+          <div class="person-icon" data-person="미즈키" style="bottom:200px; left:25%;">
+            <img src="https://i.postimg.cc/N0mbMsFq/mijeuki.png" alt="미즈키" />
+          </div>
+        </div>
+
+        <!-- 구역 16: 오츠카역 -->
+        <div class="map-section"
+             data-location="오츠카역"
+             data-desc="오츠카는 이케부쿠로에서 한 정거장 떨어진 곳에 있는 동네이다. 차분한 주택가와 오래된 상점들이 어우러진 동네였다. 이곳은 대학 카메라부의 첫 출사 장소이기도 했다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/7Lk0KgHc/oocheuka.png" alt="오츠카역" />
+          <div class="person-icon" data-person="카호리" style="bottom:200px; right:32%;">
+            <img src="https://i.postimg.cc/NG4Jmj4G/kaholi.png" alt="카호리" />
+          </div>
+        </div>
+
+        <!-- 구역 17: 아라카와 운동 공원 -->
+        <div class="map-section"
+             data-location="아라카와 운동 공원"
+             data-desc="유학생 친구들과 함께 마츠리를 보기위해 방문하게 되었다. 초가을의 저녁에 친구들과 함께 돗자리를 펴고 누워 불꽃을 구경했다.">
+          <img class="building-img" src="https://i.postimg.cc/VNWMpd5N/alakawa-undong-gong-won.png" alt="아라카와 운동 공원" />
+          <div class="person-icon" data-person="윤아" style="bottom:200px; left:25%;">
+            <img src="https://i.postimg.cc/mrCVDLkb/yun-a.png" alt="윤아" />
+          </div>
+        </div>
+
+        <!-- 구역 18: 도쿄 디즈니랜드 -->
+        <div class="map-section"
+             data-location="도쿄 디즈니랜드"
+             data-desc="도쿄 디즈니랜드">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/FRFc4NJy/dijeuni.png" alt="디즈니" />
+        </div>
+
+        <!-- 구역 19: 시라카와고 -->
+        <div class="map-section"
+             data-location="시라카와고"
+             data-desc="시라카와고는 일본 기후현에 위치한 전통마을이다. 초가지붕의 갓쇼즈쿠리 가옥들이 모여있는 풍경으로 유명하다. 함박눈이 내리는 날씨여서 마을 전체가 스노우볼 안에 들어간 듯한 풍경이었다.">
+          <img class="building-img" src="https://i.postimg.cc/qRmKBS8j/silakawago.png" alt="시라카와고" />
+          <div class="person-icon" data-person="코토" style="bottom:200px; left:25%;">
+            <img src="https://i.postimg.cc/tgWDTqTM/koto.png" alt="코토" />
+          </div>
+        </div>
+
+        <!-- 구역 20: 도쿄역 -->
+        <div class="map-section"
+             data-location="도쿄역"
+             data-desc="유학생활의 시작과 끝을 함께한 장소이다. 무거운 케리어를 끌고 처음 이곳에 도착했을때의 기억이 아직 선명하다.">
+          <img class="building-img building-img--right" src="https://i.postimg.cc/4ym9YPPT/dokyoyeog.png" alt="도쿄역" />
+        </div>
+
+        <!-- 엔딩 섹션 -->
+        <div id="ending-section">
+          <div id="ending-inner">
+          
+            <h2 id="ending-title">토모와의 기억의 여정이 끝났어요</h2>
+            
+            <button id="ending-btn" onclick="document.getElementById('map-area').scrollTo({top:0,behavior:'smooth'})">
+              ↑ 처음으로
+            </button>
+          </div>
+        </div>
+
+        <div style="height:80px;"></div>
+
+      </div><!-- /#map-content -->
+    </div><!-- /#map-area -->
+
+    <!-- 오른쪽: 사이드바 -->
+    <aside id="sidebar">
+      <div id="sidebar-inner">
+
+        <p class="sidebar-label">TOMO LIST</p>
+
+        <!-- 3열 얼굴 아이콘 그리드 -->
+        <div id="tomo-grid">
+          <!-- JS가 동적으로 채움 -->
+        </div>
+
+        <div id="sidebar-progress">
+          <span id="progress-count">0</span>
+          <span class="progress-total"> / 11</span>
+          <span class="progress-label"> 명 수집</span>
+        </div>
+
+      </div>
+    </aside>
+
+  </div><!-- /#main-layout -->
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
